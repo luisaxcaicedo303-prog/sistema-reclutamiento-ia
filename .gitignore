@@ -1,0 +1,10 @@
+# Archivos de entorno y credenciales
+.env
+.env.local
+*.pem
+*.key
+
+# Archivos de sistema y editores
+.DS_Store
+.vscode/
+.idea/

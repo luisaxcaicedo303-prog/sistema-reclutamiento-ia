@@ -1,0 +1,1432 @@
+{
+  "name": "proyecto luisa",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "51555588-eacc-4f04-9fc1-7098fc49bf46",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1472,
+        288
+      ],
+      "id": "ac62f3a8-7c53-478b-b622-eec58a789fff",
+      "name": "formulario postulacion",
+      "webhookId": "51555588-eacc-4f04-9fc1-7098fc49bf46"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "136c1e03-6300-4307-81d8-9a638c9366db",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1472,
+        1344
+      ],
+      "id": "93ce354d-e1c4-4a69-a7ac-f820248be87d",
+      "name": "formulario vacante",
+      "webhookId": "136c1e03-6300-4307-81d8-9a638c9366db"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ab8ca080-5066-4bb8-b7ee-93d09a87f56f",
+              "leftValue": "={{ $json['nombre_completo '] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a871f1a4-f306-407c-94b4-1ef380ea2ae0",
+              "leftValue": "={{ $json['correo_electrónico'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e6b06922-f0ee-4243-ae55-939a25645dae",
+              "leftValue": "={{ $json['teléfono'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "631c0516-a261-4cd3-bb05-60041293ac62",
+              "leftValue": "={{ $json.vacante }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "d6ea19af-ff2a-4e04-a7a1-b545f1f81c7b",
+              "leftValue": "={{ $json.experiencia }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "b407061f-4a62-4340-b501-664454ce855f",
+              "leftValue": "={{ $json['tecnologías'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "7dc935b4-2b45-4d01-beb4-3b13c4acf0a6",
+              "leftValue": "={{ $json.tratamiento_datos }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "09d4be71-5d08-4d65-85f9-c88532eecade",
+              "leftValue": "={{ $json.hoja_de_vida }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "7c89f341-59ef-494a-8679-ae89af97ebb3",
+              "leftValue": "={{ $json.ticket_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -576,
+        384
+      ],
+      "id": "f0a8df8b-5ac1-4ada-9d9c-a0dd50fe7642",
+      "name": "requerimientos"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('validacion de datos').item.json['correo_electrónico'] }}",
+        "subject": "Postulación incompleta",
+        "message": "=Hola {{ $('validacion de datos').item.json['nombre_completo '] }},no pudimos procesar tu postulación para la vacante de {{ $('validacion de datos').item.json.vacante }} porque faltan algunos requerimientos o datos obligatorios en el formulario. Por favor revisa la información e inténtalo nuevamente.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -352,
+        480
+      ],
+      "id": "f7e26d7b-f29f-4312-9c7b-ffec4b12c0a4",
+      "name": "notificacion de faltantes en el formulario",
+      "webhookId": "0383cb40-3d6c-4d3c-bef8-52df94b5cf36",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rwq8KPCdtYVW47kZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        528
+      ],
+      "id": "92a85475-a04f-4169-9c47-178c2206a264",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "f9zDkLhYBAgw2rul",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tomar el base64 que viene de registro de datos\nconst base64Data = $json.hoja_de_vida?.base64Data || '';\n\n// Crear el objeto binario que n8n entiende para los archivos\nreturn [{\n  json: $json,\n  binary: {\n    data: {\n      data: base64Data,\n      mimeType: 'application/pdf',\n      fileName: 'hoja_de_vida.pdf'\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -352,
+        288
+      ],
+      "id": "34f9ef83-451a-44a2-9356-703b524004f5",
+      "name": "convierte la hoja de vida a binario"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -128,
+        288
+      ],
+      "id": "6b964042-2d46-4ab9-a769-cb48d7444b83",
+      "name": "extractor del texto del PDF"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres un evaluador experto de Recursos Humanos. Tu función es actuar como una herramienta de apoyo y priorización objetiva para la revisión humana (sin tomar decisiones definitivas de contratación o descarte).\n\nAnaliza la candidatura para la vacante de: {{ $(\"validacion de datos\").first().json.vacante }}\n\nDATOS DECLARADOS EN FORMULARIO:\n- Nombre: {{ $(\"validacion de datos\").first().json.nombre_completo }}\n- Experiencia declarada: {{ $(\"validacion de datos\").first().json.experiencia }} años\n- Tecnologías declaradas: {{ $(\"validacion de datos\").first().json.tecnologías }}\n\nCONTENIDO EXTRAÍDO DE LA HOJA DE VIDA (PDF):\n{{ $json.text }}\n\nREGLAS ESTRUCTURALES Y DE EVALUACIÓN:\n1. RELEVANCIA TÉCNICA OBLIGATORIA: Compara si la carrera, formación académica y experiencia laboral del PDF corresponden REALMENTE al área de la vacante.\n2. PENALIZACIÓN POR INCOMPATIBILIDAD DE ÁREA: Si la persona tiene títulos o experiencia en áreas completamente ajenas y NO demuestra competencias técnicas en programación/desarrollo en su hoja de vida, el \"score_compatibilidad\" DEBE SER MENOR A 40 (Compatibilidad Baja / REVISIÓN SECUNDARIA).\n3. Genera un Score de Compatibilidad (0 a 100) basado EXCLUSIVAMENTE en la coincidencia de competencias técnicas requeridas para la vacante.\n4. ESTRICTAMENTE PROHIBIDO: Penalizar por género, edad, fotografía, estado civil o religión.\n5. Genera entre 2 y 3 preguntas técnicas pertinentes para la entrevista.\n\n6. Clasifica el resultado en la clave \"revision_rrhh\" según el score obtenido:\n   - Compatibilidad Alta (Score >= 80): \"RECOMENDADO PARA REVISIÓN PRIORITARIA\"\n   - Compatibilidad Media (Score entre 60 y 79): \"REVISIÓN MANUAL\"\n   - Compatibilidad Baja (Score < 60): \"REVISIÓN SECUNDARIA\"\n\nFORMATO DE SALIDA REQUERIDO:\nDebes responder ÚNICAMENTE con un objeto JSON válido, sin bloques Markdown (SIN ```json) ni texto adicional.\n\nEjemplo del formato de salida esperado:\n{\n  \"experiencia_anios\": 3,\n  \"habilidades\": [\"Java\", \"MySQL\", \"Spring Boot\"],\n  \"nivel_educativo\": \"Ingeniería de Sistemas\",\n  \"score_compatibilidad\": 85,\n  \"revision_rrhh\": \"RECOMENDADO PARA REVISIÓN PRIORITARIA\",\n  \"observaciones_ia\": \"El candidato cuenta con perfil afín y sólida experiencia técnica en el stack requerido.\",\n  \"preguntas_entrevista\": [\n    \"¿Qué patrones de diseño ha implementado en Java?\",\n    \"¿Cómo optimiza consultas complejas en MySQL?\"\n  ]\n}\n\nResponde ahora evaluando al candidato con sus VALORES REALES:",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        96,
+        288
+      ],
+      "id": "f795291c-2193-4535-8e13-4efeea03fbf2",
+      "name": "analiza el perfil y estructura la evaluación"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -1024,
+        1120
+      ],
+      "id": "9c933444-3a1f-4d45-aa8d-5fefcec773df",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "vacantes",
+          "mode": "list",
+          "cachedResultName": "vacantes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "nombre_vacante": "={{ $json.body.nombreVacante }}",
+            "experiencia_minima": "={{ $json.body['experienciaMinimaAños'] }}",
+            "experiencia_requerida": "={{ $json.body.experienciaProfesionalRequerida[0] }}",
+            "formacion_requerida": "={{ $json.body.formacionAcademicaRequerida }}",
+            "competencias": "={{ $json.body.competenciasTecnicas }}",
+            "fecha_creacion": "={{ $json.body.fechaCreacion }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nombre_vacante",
+              "displayName": "nombre_vacante",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "experiencia_minima",
+              "displayName": "experiencia_minima",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "experiencia_requerida",
+              "displayName": "experiencia_requerida",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "formacion_requerida",
+              "displayName": "formacion_requerida",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "competencias",
+              "displayName": "competencias",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "fecha_creacion",
+              "displayName": "fecha_creacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        -1248,
+        1344
+      ],
+      "id": "39f91fb3-7f17-44c9-a815-a84b77686a74",
+      "name": "base de datos1",
+      "credentials": {
+        "postgres": {
+          "id": "RTdGPLIcSJ5946cK",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, nombre_vacante FROM vacantes;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        -1248,
+        1120
+      ],
+      "id": "1c5bffa2-cc34-443b-8a42-197d051798cb",
+      "name": "base de datos2",
+      "credentials": {
+        "postgres": {
+          "id": "RTdGPLIcSJ5946cK",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "default-session"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        528
+      ],
+      "id": "38be2b18-39fc-45a0-a6b3-0dbae18c4119",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id FROM postulaciones \nWHERE correo = '{{ $json.body.correo ? $json.body.correo : $json.body.email }}' \n  AND vacante_postulada = '{{ $json.body.vacante }}';",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        -1248,
+        288
+      ],
+      "id": "a5f8dc34-7cd7-4b0d-97bf-185a80fcad12",
+      "name": "Execute a SQL query1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "RTdGPLIcSJ5946cK",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ac709d0a-9c85-4273-a131-5195c45c0309",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1024,
+        288
+      ],
+      "id": "dc94c1bb-5d8e-42e4-8759-1827419462ab",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT \n  id, \n  nombre_candidato AS nombre, \n  vacante_postulada AS vacante, \n  correo, \n  score_compatibilidad AS score\nFROM postulaciones\nWHERE score_compatibilidad IS NULL;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        -1024,
+        704
+      ],
+      "id": "5de097d4-02a2-453d-ae08-2c665f5aba06",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "RTdGPLIcSJ5946cK",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT \n    id,\n    nombre_candidato AS candidato,\n    vacante_postulada AS vacante,\n    score_compatibilidad AS compatibilidad,\n    experiencia_anios AS experiencia,\n    nivel_educativo AS educacion\nFROM postulaciones\nWHERE LOWER(nombre_candidato) LIKE LOWER('%' || TRIM(REGEXP_REPLACE('{{ $(\"BOT\").first().json.message.text }}', '^/candidato', '', 'i')) || '%')\nLIMIT 1;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        -1024,
+        896
+      ],
+      "id": "cfc8cd09-212a-487d-897f-28cdc7b0f1f5",
+      "name": "Execute a SQL query2",
+      "credentials": {
+        "postgres": {
+          "id": "RTdGPLIcSJ5946cK",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "luisaxcaicedo303@gmail.com",
+        "subject": "=[RRHH] Nueva candidatura analizada: {{ $json.nombre_candidato }}",
+        "message": "=<div style=\"font-family: Arial, sans-serif; background-color: #f4f6f9; padding: 25px; border-radius: 8px; max-width: 600px; color: #333; border: 1px solid #e0e0e0;\">\n  <h2 style=\"color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-top: 0;\">\n    🚨 Nueva candidatura analizada\n  </h2>\n  \n  <p style=\"font-size: 15px; margin: 10px 0;\">\n    <strong>Candidato:</strong> {{ $(\"validacion de datos\").first().json.nombre_completo || $json.nombre_candidato }}\n  </p>\n  \n  <p style=\"font-size: 15px; margin: 10px 0;\">\n    <strong>Vacante:</strong> {{ $(\"requerimientos\").first().json.nombre_vacante || $json.vacante_nombre || $(\"validacion de datos\").first().json.vacante }}\n  </p>\n  \n  <p style=\"font-size: 15px; margin: 10px 0;\">\n    <strong>Compatibilidad:</strong> \n    <span style=\"font-size: 18px; color: #27ae60; font-weight: bold;\">\n      {{ $json.score_compatibilidad }}%\n    </span>\n  </p>\n  \n  <hr style=\"border: 0; border-top: 1px solid #ddd; margin: 20px 0;\">\n  \n  <p style=\"font-style: italic; color: #e74c3c; font-weight: bold; margin-bottom: 0;\">\n    Revisión requerida por Recursos Humanos.\n  </p>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        288
+      ],
+      "id": "df086e08-7dc3-4aa6-b0b7-72700163a3dc",
+      "name": "notificacion RRHH",
+      "webhookId": "6923e448-3ff9-4dc2-8214-218d0ae7604b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rwq8KPCdtYVW47kZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('formulario postulacion').item.json.body.email }}",
+        "subject": "=Hemos recibido tu postulación - {{ $('formulario postulacion').item.json.body.vacante }}",
+        "message": "=<div style=\"font-family: Arial, sans-serif; background-color: #ffffff; padding: 25px; border-radius: 8px; max-width: 600px; color: #333; border: 1px solid #e0e0e0;\">\n  <h2 style=\"color: #2c3e50; margin-top: 0;\">\n    ¡Hola, {{ $('formulario postulacion').item.json.body.nombre }}! 👋\n  </h2>\n  \n  <p style=\"font-size: 15px; line-height: 1.5;\">\n    Confirmamos que hemos recibido tu postulación para la vacante de <strong>{{ $('formulario postulacion').item.json.body.vacante }}</strong> y tu perfil ha sido analizado exitosamente por nuestro sistema.\n  </p>\n  \n  <p style=\"font-size: 15px; line-height: 1.5;\">\n    El equipo de Selección y Recursos Humanos revisará tu información en los próximos días. En caso de avanzar en el proceso, nos pondremos en contacto contigo.\n  </p>\n  \n  <hr style=\"border: 0; border-top: 1px solid #eee; margin: 20px 0;\">\n  \n  <p style=\"font-size: 13px; color: #7f8c8d; margin-bottom: 0;\">\n    Este es un mensaje automático, por favor no respondas a este correo.\n  </p>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        288
+      ],
+      "id": "c6009621-f69b-4407-a0a4-e84be4db0d09",
+      "name": "notificacion postulado",
+      "webhookId": "8b982e2a-28f8-4250-b687-119c2999c89a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rwq8KPCdtYVW47kZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1472,
+        800
+      ],
+      "id": "083f981e-5d34-48c5-b596-09091cf9d324",
+      "name": "BOT",
+      "webhookId": "998a959d-2993-4377-a8b0-6fcc8140fe31",
+      "credentials": {
+        "telegramApi": {
+          "id": "3azV9BdX1h04kK0R",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/pendientes",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "2ac7e56b-afe9-4c33-95ac-abd3c28e9147"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "pendientes"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "9ac24ebd-57ce-40f5-bdd1-4f8214dcbb00",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/candidato",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "candidato"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -1248,
+        800
+      ],
+      "id": "b45c2a2c-154c-4fa7-8a3a-7e9b4962c72e",
+      "name": "estado"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $node[\"BOT\"].json[\"message\"][\"chat\"][\"id\"] }}",
+        "text": "={{ \n  '📋 *Candidaturas Pendientes por Evaluar:* \\n\\n' + \n  $items(\"Execute a SQL query\").map(item => `• *${item.json.id}* - ${item.json.nombre} (${item.json.vacante})`).join('\\n') \n}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -800,
+        704
+      ],
+      "id": "19be9d77-fc45-42d6-9ac5-6310247117d4",
+      "name": "mensaje pendientes",
+      "webhookId": "053b8240-e2d1-4b3d-920c-af682c0a1f38",
+      "executeOnce": true,
+      "credentials": {
+        "telegramApi": {
+          "id": "3azV9BdX1h04kK0R",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $node[\"BOT\"].json[\"message\"][\"chat\"][\"id\"] }}",
+        "text": "={{ \n  '👤 *Candidato:* ' + $json.candidato + '\\n' +\n  '💼 *Vacante:* ' + $json.vacante + '\\n\\n' +\n  '📊 *Compatibilidad:* ' + ($json.compatibilidad ? $json.compatibilidad + '%' : '0%') + '\\n' +\n  '⌛ *Experiencia detectada:* ' + ($json.experiencia || '0') + ' años\\n\\n' +\n  '🎓 *Nivel Educativo:* ' + ($json.educacion || 'No especificado') + '\\n\\n' +\n  '📌 *Estado:* \\n' + ($json.compatibilidad ? 'PENDIENTE DE REVISIÓN' : 'SIN EVALUAR')\n}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -800,
+        896
+      ],
+      "id": "e9a386a2-c427-47bf-9c51-2b21c8f675d1",
+      "name": "mensaje candidato",
+      "webhookId": "5d99319f-2892-47d1-a6cd-41568a815d52",
+      "credentials": {
+        "telegramApi": {
+          "id": "3azV9BdX1h04kK0R",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "path": "06002cb4-f5b1-455d-a72b-f40d3085a7ec",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1472,
+        1120
+      ],
+      "id": "54956245-944b-4166-a786-231187bb0063",
+      "name": "get conector",
+      "webhookId": "06002cb4-f5b1-455d-a72b-f40d3085a7ec"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "value": "postulaciones",
+          "mode": "list",
+          "cachedResultName": "postulaciones"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "experiencia_anios": "={{ $('validacion de datos').item.json.experiencia }}",
+            "score_compatibilidad": "={{ $json.score_compatibilidad }}",
+            "nombre_candidato": "={{ $('validacion de datos').item.json['nombre_completo '] }}",
+            "correo": "={{ $('validacion de datos').item.json['correo_electrónico'] }}",
+            "vacante_postulada": "={{ $('validacion de datos').item.json.vacante }}",
+            "fecha_postulacion": "={{ $('validacion de datos').item.json.fecha_postulacion }}",
+            "nivel_educativo": "={{ $json.nivel_educativo }}",
+            "ticket_id": "={{ $('validacion de datos').item.json.ticket_id }}",
+            "estado": "={{ $json.estado }}",
+            "observaciones_ia": "={{ $json.observaciones_ia }}",
+            "revision_rrhh": "={{ $json.revision_rrhh }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "nombre_candidato",
+              "displayName": "nombre_candidato",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "vacante_postulada",
+              "displayName": "vacante_postulada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "experiencia_anios",
+              "displayName": "experiencia_anios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "fecha_postulacion",
+              "displayName": "fecha_postulacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nivel_educativo",
+              "displayName": "nivel_educativo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "score_compatibilidad",
+              "displayName": "score_compatibilidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "observaciones_ia",
+              "displayName": "observaciones_ia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "revision_rrhh",
+              "displayName": "revision_rrhh",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        672,
+        288
+      ],
+      "id": "218acf50-fc8e-4cc6-b470-f739df355b7a",
+      "name": "base de datos postulaciones",
+      "credentials": {
+        "postgres": {
+          "id": "RTdGPLIcSJ5946cK",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1v1N92HKvTwim7Ecj78VYms3M77IKMT2Wn5eByETj-HA",
+          "mode": "list",
+          "cachedResultName": "DASHBOARD RRHH",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1v1N92HKvTwim7Ecj78VYms3M77IKMT2Wn5eByETj-HA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1v1N92HKvTwim7Ecj78VYms3M77IKMT2Wn5eByETj-HA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('base de datos postulaciones').item.json.ticket_id }}",
+            "Nombre": "={{ $('base de datos postulaciones').item.json.nombre_candidato }}",
+            "Correo": "={{ $('base de datos postulaciones').item.json.correo }}",
+            "Vacante": "={{ $('base de datos postulaciones').item.json.vacante_postulada }}",
+            "Score": "={{ $('base de datos postulaciones').item.json.score_compatibilidad }}",
+            "Fecha": "={{ $('base de datos postulaciones').item.json.fecha_postulacion }}",
+            "Estado": "={{ $('clasificacion score').item.json.estado }}",
+            "Revision_RRHH": "={{ $('base de datos postulaciones').item.json.revision_rrhh }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Correo",
+              "displayName": "Correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vacante",
+              "displayName": "Vacante",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Fecha",
+              "displayName": "Fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Revision_RRHH",
+              "displayName": "Revision_RRHH",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        288
+      ],
+      "id": "6250bc51-a819-4943-aadd-845e9c3828a2",
+      "name": "dashboard",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzUJ8ODCKqfWJCeM",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e5831781-c1ce-495b-9b33-8be94d708ce8",
+              "name": "nombre_completo ",
+              "value": "={{ $('formulario postulacion').item.json.body.nombreCompleto.trim().toLowerCase().split(' ').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ') }}",
+              "type": "string"
+            },
+            {
+              "id": "0cfd04be-8906-4940-8003-6d2c68e9dace",
+              "name": "correo_electrónico",
+              "value": "={{ $('formulario postulacion').item.json.body.email.trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "b500e914-3a52-4163-9aee-57c47eb07c26",
+              "name": "teléfono",
+              "value": "={{ $('formulario postulacion').item.json.body.telefono }}",
+              "type": "string"
+            },
+            {
+              "id": "7aa8769d-ceb3-481e-b7d4-119c04b8d27d",
+              "name": "vacante",
+              "value": "={{ $('formulario postulacion').item.json.body.vacante }}",
+              "type": "string"
+            },
+            {
+              "id": "d077c41d-af4e-41e2-bc93-0602c1eaa5e8",
+              "name": "experiencia",
+              "value": "={{ $('formulario postulacion').item.json.body.experienciaAños }}",
+              "type": "number"
+            },
+            {
+              "id": "1070bd1d-80b3-44f1-aa48-44f12422da31",
+              "name": "tecnologías",
+              "value": "={{ $('formulario postulacion').item.json.body.tecnologias }}",
+              "type": "string"
+            },
+            {
+              "id": "9653b07b-2ac6-4b50-9cb0-305304832b81",
+              "name": "hoja_de_vida",
+              "value": "={{ $('formulario postulacion').item.json.body.hojaDeVida }}",
+              "type": "object"
+            },
+            {
+              "id": "03d9f65b-220a-42f5-ba04-b65c67743e53",
+              "name": "tratamiento_datos",
+              "value": "={{ $('formulario postulacion').item.json.body.aceptaTratamientoDatos }}",
+              "type": "boolean"
+            },
+            {
+              "id": "8bd2acfb-08ba-477e-a5cd-1c5fbd51a167",
+              "name": "fecha_postulacion",
+              "value": "={{ $now.toISO()  }}",
+              "type": "string"
+            },
+            {
+              "id": "c844edf1-d985-47a6-a461-bfd04dda2da6",
+              "name": "ticket_id",
+              "value": "={{ 'TF-' + $now.format('yyyy') + '-' + Math.floor(1000 + Math.random() * 9000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -800,
+        384
+      ],
+      "id": "4361d52c-268f-4f78-b554-602b60da755d",
+      "name": "validacion de datos"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"status\": \"error\",\n  \"message\": \"Ya existe una postulación registrada con este correo para esta vacante.\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -800,
+        192
+      ],
+      "id": "22232b06-e8c1-412c-ae71-82db1a71d85d",
+      "name": "repuesta duplicados"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Obtener el nombre de la vacante (primero del nodo requerimientos o por ID si aplica)\nlet vacanteNombre = $(\"requerimientos\").first().json.nombre_vacante \n                 || $(\"validacion de datos\").first().json.vacante;\n\n// 2. Obtener y parsear el JSON generado por el nodo de IA\nlet rawOutput = $json.output || \"{}\";\nlet parsedData = {};\n\ntry {\n    // Limpia comillas o bloques de formato si vienen en la respuesta\n    if (typeof rawOutput === 'string') {\n        let cleanJson = rawOutput.replace(/```json/g, '').replace(/```/g, '').trim();\n        parsedData = JSON.parse(cleanJson);\n    } else {\n        parsedData = rawOutput;\n    }\n} catch (e) {\n    parsedData = {};\n}\n\n// 3. Extraer el score y las variables del JSON parseado\nlet score = parsedData.score_compatibilidad || 0;\n\n// Convertir arrays a texto para guardarlos fácilmente en Postgres/Sheets\nlet preguntasTexto = Array.isArray(parsedData.preguntas_entrevista) \n    ? parsedData.preguntas_entrevista.join(\"\\n\") \n    : (parsedData.preguntas_entrevista || \"\");\n\nlet habilidadesTexto = Array.isArray(parsedData.habilidades) \n    ? parsedData.habilidades.join(\", \") \n    : (parsedData.habilidades || \"\");\n\n// 4. Determinar la recomendación de la IA según las reglas\nlet recomendacionIA = \"\";\nif (score >= 80) {\n    recomendacionIA = \"RECOMENDADO PARA REVISIÓN PRIORITARIA\";\n} else if (score >= 60) {\n    recomendacionIA = \"REVISIÓN MANUAL\";\n} else {\n    recomendacionIA = \"REVISIÓN SECUNDARIA\";\n}\n\n// 5. Retornar la estructura final unificada\nreturn {\n    json: {\n        // Estado inicial del flujo operativo\n        estado: \"ANALIZADO\",\n\n        // Nombre real de la vacante\n        vacante_nombre: vacanteNombre,\n\n        // Clasificación de la IA\n        revision_rrhh: recomendacionIA,\n        clasificacion_ia: recomendacionIA,\n\n        // Datos extraídos por la IA\n        score_compatibilidad: score,\n        puntuacion: score,\n        nivel_educativo: parsedData.nivel_educativo || 'No especificado',\n        observaciones_ia: parsedData.observaciones_ia || parsedData.resumen || '',\n        preguntas_entrevista: preguntasTexto,\n        experiencia_anios: parsedData.experiencia_anios || 0,\n        habilidades: habilidadesTexto\n    }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        288
+      ],
+      "id": "ce91bcc0-5d9c-4d2f-96dc-b7952e66b1f5",
+      "name": "clasificacion score"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1v1N92HKvTwim7Ecj78VYms3M77IKMT2Wn5eByETj-HA",
+          "mode": "list",
+          "cachedResultName": "DASHBOARD RRHH",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1v1N92HKvTwim7Ecj78VYms3M77IKMT2Wn5eByETj-HA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 273129214,
+          "mode": "list",
+          "cachedResultName": "dashboard",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1v1N92HKvTwim7Ecj78VYms3M77IKMT2Wn5eByETj-HA/edit#gid=273129214"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1568,
+        288
+      ],
+      "id": "60c2e442-4f64-4a5c-9361-26feaa0ec083",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZzUJ8ODCKqfWJCeM",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "formulario postulacion": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "formulario vacante": {
+      "main": [
+        [
+          {
+            "node": "base de datos1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "requerimientos": {
+      "main": [
+        [
+          {
+            "node": "convierte la hoja de vida a binario",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "notificacion de faltantes en el formulario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "analiza el perfil y estructura la evaluación",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convierte la hoja de vida a binario": {
+      "main": [
+        [
+          {
+            "node": "extractor del texto del PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extractor del texto del PDF": {
+      "main": [
+        [
+          {
+            "node": "analiza el perfil y estructura la evaluación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "analiza el perfil y estructura la evaluación": {
+      "main": [
+        [
+          {
+            "node": "clasificacion score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base de datos2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "analiza el perfil y estructura la evaluación",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "repuesta duplicados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "validacion de datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "mensaje pendientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query2": {
+      "main": [
+        [
+          {
+            "node": "mensaje candidato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "notificacion RRHH": {
+      "main": [
+        [
+          {
+            "node": "notificacion postulado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "notificacion postulado": {
+      "main": [
+        [
+          {
+            "node": "dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BOT": {
+      "main": [
+        [
+          {
+            "node": "estado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "estado": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Execute a SQL query2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get conector": {
+      "main": [
+        [
+          {
+            "node": "base de datos2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base de datos postulaciones": {
+      "main": [
+        [
+          {
+            "node": "notificacion RRHH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validacion de datos": {
+      "main": [
+        [
+          {
+            "node": "requerimientos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clasificacion score": {
+      "main": [
+        [
+          {
+            "node": "base de datos postulaciones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "dashboard": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a01ef2b6-300e-4509-85d0-799a78030956",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70b091edf5eaeae12f89ab636268334e0121fc71e4b722b452e86d7f24042a67"
+  },
+  "nodeGroups": [],
+  "id": "0gT1qIQChFsCvbRk",
+  "tags": []
+}

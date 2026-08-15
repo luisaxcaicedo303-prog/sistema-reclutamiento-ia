@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicar Nueva Vacante - RRHH</title>
+  <link rel="stylesheet" href="styles-vacante.css">
+  <!-- Carga de iconos Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="main-container">
+    <div class="card">
+      <div class="card-header">
+        <h1>Publicar Nueva Vacante</h1>
+        <p>Configura los requisitos y detalles del perfil que busca Recursos Humanos.</p>
+      </div>
+
+      <!-- Formulario principal de creación de vacantes -->
+      <form id="jobPostingForm">
+        
+        <!-- SECCIÓN 1: Información General -->
+        <div class="section-title">
+          <i></i> Información General
+        </div>
+
+        <div class="form-group">
+          <label for="jobTitle">Nombre de la vacante *</label>
+          <input type="text" id="jobTitle" placeholder="Ej. Desarrollador Backend Senior" required>
+        </div>
+
+        <div class="form-group">
+          <label for="minExperience">Experiencia mínima (años) *</label>
+          <input type="number" id="minExperience" min="0" placeholder="Ej. 2" required>
+        </div>
+
+        <!-- SECCIÓN 2: Experiencia Profesional Requerida -->
+        <div class="section-title">
+          <i></i> Experiencia Profesional Requerida
+        </div>
+
+        <div id="experienceList">
+          <!-- Item por defecto para agregar experiencia -->
+          <div class="dynamic-item">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Cargo deseado o desempeñado</label>
+                <input type="text" class="exp-role" placeholder="Ej. Desarrollador Java / Backend">
+              </div>
+              <div class="form-group">
+                <label>Sector / Tipo de Empresa (Opcional)</label>
+                <input type="text" class="exp-company" placeholder="Ej. FinTech, Banca, E-commerce">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Funciones principales requeridas</label>
+              <textarea class="exp-functions" placeholder="Ej. Desarrollo de APIs, optimización de base de datos..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="addExperienceBtn" class="btn-secondary">
+          + Agregar otra experiencia requerida
+        </button>
+
+        <!-- SECCIÓN 3: Formación Académica -->
+        <div class="section-title">
+          <i></i> Formación Académica Requerida
+        </div>
+
+        <div id="educationList">
+          <div class="dynamic-item">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Estudios / Título requerido</label>
+                <input type="text" class="edu-title" placeholder="Ej. Ingeniería de Sistemas / Software">
+              </div>
+              <div class="form-group">
+                <label>Certificaciones deseadas (Opcional)</label>
+                <input type="text" class="edu-cert" placeholder="Ej. AWS Certified, Scrum Master">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="addEducationBtn" class="btn-secondary">
+          + Agregar otra formación requerida
+        </button>
+
+        <!-- SECCIÓN 4: Competencias Técnicas -->
+        <div class="section-title">
+          <i></i> Competencias Técnicas
+        </div>
+
+        <div class="form-group">
+          <label>Añadir competencias predefinidas o personalizadas:</label>
+          <div class="skills-presets">
+            <button type="button" class="tag-btn" data-skill="JavaScript">JavaScript</button>
+            <button type="button" class="tag-btn" data-skill="Python">Python</button>
+            <button type="button" class="tag-btn" data-skill="PostgreSQL">PostgreSQL</button>
+            <button type="button" class="tag-btn" data-skill="Docker">Docker</button>
+            <button type="button" class="tag-btn" data-skill="Node.js">Node.js</button>
+          </div>
+          <input type="text" id="customSkillInput" placeholder="Escribe otra habilidad y presiona Enter..." style="margin-top: 10px;">
+        </div>
+
+        <div id="selectedSkills" class="skills-container"></div>
+
+        <!-- Botón de Envío -->
+        <div class="form-actions" style="margin-top: 30px;">
+          <button type="submit" id="submitBtn" class="btn-primary">
+            Guardar y Publicar Vacante
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Inicializador de iconos Lucide -->
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+
+  <!-- Enlace al JS correspondiente -->
+  <script src="crear-vacante.js"></script>
+</body>
+</html>

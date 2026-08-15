@@ -1,0 +1,297 @@
+:root {
+  --bg: #f7f4fa; /* Fondo claro con ligero matiz violeta */
+  --card-bg: #ffffff;
+  --card-border: #e2d5f1;
+  --text: #231636; /* Texto oscuro de alto contraste */
+  --text-muted: #6b5885;
+  --primary: #7e22ce; /* Morado intenso y definido */
+  --primary-hover: #6b21a8;
+  --secondary-pink: #d946ef; /* Rosado fucsia para acentos */
+  --input-bg: #fbf9fe;
+  --input-border: #d4c3ea;
+  --focus-ring: rgba(126, 34, 206, 0.2);
+  --success: #059669;
+  --error: #e11d48;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.form-container {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  width: 100%;
+  max-width: 580px;
+  padding: 36px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px -5px rgba(126, 34, 206, 0.1), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+}
+
+.form-header {
+  margin-bottom: 28px;
+}
+
+.form-header h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  /* Degradado morado más vivo */
+  background: linear-gradient(135deg, #7e22ce 0%, #d946ef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.form-header p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 520px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #3b2758;
+}
+
+/* Integración correcta de Íconos dentro del Input */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper i,
+.input-wrapper svg {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+  pointer-events: none;
+  z-index: 2;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px 12px 42px; /* Padding izquierdo para que el texto no toque el icono */
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+select option {
+  background-color: #ffffff;
+  color: var(--text);
+}
+
+textarea {
+  padding-left: 14px; /* Sin icono en textarea */
+  resize: vertical;
+  min-height: 90px;
+}
+
+select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  pointer-events: none;
+  z-index: 2;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Drag & Drop PDF */
+.file-dropzone {
+  border: 2px dashed var(--input-border);
+  background-color: var(--input-bg);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.file-dropzone:hover, .file-dropzone.dragover {
+  border-color: var(--primary);
+  background-color: rgba(126, 34, 206, 0.04);
+}
+
+.file-dropzone i,
+.file-dropzone svg {
+  width: 32px;
+  height: 32px;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.file-dropzone p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.file-dropzone span {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.file-dropzone input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.file-info {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--success);
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Checkbox */
+.checkbox-group {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.checkbox-group input {
+  accent-color: var(--primary);
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* Botón de Envío */
+.btn-submit {
+  background: linear-gradient(135deg, #7e22ce 0%, #d946ef 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(126, 34, 206, 0.3);
+}
+
+.btn-submit:hover {
+  opacity: 0.94;
+  box-shadow: 0 6px 20px rgba(126, 34, 206, 0.4);
+}
+
+.btn-submit:active {
+  transform: scale(0.99);
+}
+
+.btn-submit:disabled {
+  background: #d4c3ea;
+  box-shadow: none;
+  color: #8c73aa;
+  cursor: not-allowed;
+}
+
+/* Mensajes de Estado */
+.status-message {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  text-align: center;
+  display: none;
+}
+
+.status-message.success {
+  display: block;
+  background-color: #ecfdf5;
+  color: var(--success);
+  border: 1px solid #a7f3d0;
+}
+
+.status-message.error {
+  display: block;
+  background-color: #fff1f2;
+  color: var(--error);
+  border: 1px solid #fecdd3;
+}
